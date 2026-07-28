@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đếm ngược đến JLPT 06/12/2026</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:linear-gradient(135deg,#4facfe,#00f2fe);
+        color:white;
+    }
+
+    .container{
+        text-align:center;
+        background:rgba(255,255,255,.15);
+        padding:40px;
+        border-radius:20px;
+        backdrop-filter:blur(10px);
+        box-shadow:0 10px 30px rgba(0,0,0,.2);
+        width:90%;
+        max-width:700px;
+    }
+
+    h1{
+        font-size:2.2em;
+        margin-bottom:10px;
+    }
+
+    p{
+        margin-bottom:30px;
+        opacity:.9;
+    }
+
+    #countdown{
+        display:flex;
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+    }
+
+    .box{
+        background:rgba(255,255,255,.2);
+        padding:20px;
+        border-radius:15px;
+        min-width:120px;
+    }
+
+    .number{
+        font-size:3em;
+        font-weight:bold;
+    }
+
+    .label{
+        font-size:1.1em;
+        margin-top:8px;
+    }
+
+    footer{
+        margin-top:30px;
+        opacity:.8;
+        font-size:.95em;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Đếm ngược đến kỳ thi JLPT</h1>
+    <p>Ngày thi: <strong>06/12/2026</strong></p>
+
+    <div id="countdown">
+        <div class="box">
+            <div id="days" class="number">0</div>
+            <div class="label">Ngày</div>
+        </div>
+
+        <div class="box">
+            <div id="hours" class="number">0</div>
+            <div class="label">Giờ</div>
+        </div>
+
+        <div class="box">
+            <div id="minutes" class="number">0</div>
+            <div class="label">Phút</div>
+        </div>
+
+        <div class="box">
+            <div id="seconds" class="number">0</div>
+            <div class="label">Giây</div>
+        </div>
+    </div>
+
+    <footer id="message"></footer>
+</div>
+
+<script>
+
+const targetDate = new Date("2026-12-06T00:00:00");
+
+function updateCountdown(){
+
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if(diff <= 0){
+        document.getElementById("countdown").innerHTML =
+        "<h2>🎉 Hôm nay là ngày thi JLPT! Chúc bạn làm bài thật tốt!</h2>";
+        return;
+    }
+
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((diff%(1000*60))/1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+
+    document.getElementById("message").textContent =
+        `💪 Cố gắng mỗi ngày! Bạn còn ${days} ngày để chuẩn bị cho JLPT.`;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>
